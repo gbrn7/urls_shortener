@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using MongoDB.EntityFrameworkCore.Extensions;
 using url_shortener.Models;
 
 namespace url_shortener.Data;
@@ -16,6 +17,10 @@ public class AppDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<User>().ToCollection("users");
+        modelBuilder.Entity<ShortUrl>().ToCollection("short_urls");
+        modelBuilder.Entity<ClickLog>().ToCollection("click_logs");
 
         modelBuilder.Entity<User>(entity =>
         {
