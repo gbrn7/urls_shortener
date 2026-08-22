@@ -1,0 +1,29 @@
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Re]leases/
+x64/
+x86/
+[Aa]rm/
+[Aa]rm64/
+bbin/
+obj/
+bin/
+
+# Visual Studio cache/options directory
+.vs/
+.vscode/
+
+# SQLite databases (local persistence)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm

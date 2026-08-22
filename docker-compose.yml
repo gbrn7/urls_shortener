@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  api:
+    image: url-shortener-api:latest
+    build:
+      context: .
+      dockerfile: url_shortener/Dockerfile
+    ports:
+      - "5000:8080"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - ConnectionStrings__DefaultConnection=Data Source=/app/data/url_shortener.db
+      - JwtSettings__Secret=IniAdalahKunciRahasiaJwtYangSangatPanjangDanAman123!
+      - JwtSettings__Issuer=UrlShortenerApi
+      - JwtSettings__Audience=UrlShortenerUsers
+      - JwtSettings__ExpiryMinutes=60
+      - ASPNETCORE_ENVIRONMENT=Development

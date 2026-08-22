@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="url_shortener.Tests/url_shortener.Tests.csproj" />
+  <Project Path="url_shortener/url_shortener.csproj" />
+</Solution>
