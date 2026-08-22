@@ -45,10 +45,13 @@ public class ClickTrackingBackgroundWorker : BackgroundService
 
                     context.ClickLogs.Add(clickLog);
 
-                    // Atomically increment ClickCount in the database
-                    await context.ShortUrls
-                        .Where(s => s.Id == clickEvent.ShortUrlId)
-                        .ExecuteUpdateAsync(s => s.SetProperty(u => u.ClickCount, u => u.ClickCount + 1), stoppingToken);
+                    // Fetch short URL and update counter using standard state tracking
+                    var shortUrl = await context.ShortUrls
+                        .FirstOrDefaultAsync(s => s.Id == clickEvent.ShortUrlId, stoppingToken);
+                    if (shortUrl != null)
+                    {
+                        shortUrl.ClickCount++;
+                    }
 
                     await context.SaveChangesAsync(stoppingToken);
                 }
